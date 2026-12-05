@@ -19,7 +19,7 @@
     <button class="menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
     </button>
-    <nav class="nav" id="nav" aria-label="Navigasi utama"><a href="index.html" aria-current="page">Beranda</a><a href="kisah.html">Kisah</a><a href="motif.html">Motif</a><a href="proses.html">Proses</a><a href="koleksi.html">Koleksi</a><a href="jelajah.html">Jelajah</a><a href="proyek.html">Proyek</a></nav>
+    <nav class="nav" id="nav" aria-label="Navigasi utama"><a href="index.html" aria-current="page">Beranda</a><a href="kisah.html">Kisah</a><a href="motif.html">Motif</a><a href="proses.html">Proses</a><a href="koleksi.html">Koleksi</a><a href="jelajah.html">Jelajah</a><a href="proyek.html">Proyek</a><a href="mapping.html">Mapping</a></nav>
   </header>
 
   <main id="main">
@@ -55,6 +55,46 @@
       <blockquote>“Kearifan lokal, dipadukan dengan nuansa modern.”</blockquote>
       <cite>Datik Daryanti, tentang ciri khas Datik Batik</cite>
     </section>
+
+<section class="media" aria-labelledby="audio-title">
+  <div class="media-copy">
+    <p class="eyebrow">Suara &middot; Gamelan</p>
+    <h2 id="audio-title">Dengarkan suasana bengkel batik</h2>
+    <p>Alunan gamelan mengiringi para perajin saat mencanting. Putar audionya sambil menjelajahi situs ini.</p>
+    <audio controls preload="none" src="gamelan.mp3"></audio>
+    <p class="media-note">Rekaman gamelan Keraton Yogyakarta, domain publik (Wikimedia Commons).</p>
+  </div>
+</section>
+
+<section class="contact" id="hubungi" aria-labelledby="hubungi-title">
+  <div class="contact-copy">
+    <p class="eyebrow">Hubungi</p>
+    <h2 id="hubungi-title">Kirim pesan ke Datik Batik</h2>
+    <p>Mau bertanya soal motif, memesan kain, atau mengajak kerja sama? Tulis pesanmu di sini, pesanmu langsung masuk ke email kami.</p>
+    <p class="contact-note">Balasan dikirim ke email atau nomor WA yang kamu tulis.</p>
+  </div>
+  <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <!-- Access key Web3Forms: ganti ISI_ACCESS_KEY_WEB3FORMS_DI_SINI dengan access key dari dashboard https://app.web3forms.com -->
+    <input type="hidden" name="access_key" value="ISI_ACCESS_KEY_WEB3FORMS_DI_SINI">
+    <input type="hidden" name="subject" value="Pesan baru dari website Datik Batik">
+    <input type="hidden" name="from_name" value="Website Datik Batik">
+    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+    <div class="field">
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" name="nama" required autocomplete="name" placeholder="Nama kamu">
+    </div>
+    <div class="field">
+      <label for="kontak">Email atau nomor WA</label>
+      <input type="text" id="kontak" name="kontak" required autocomplete="email" placeholder="email@contoh.com atau 08xx-xxxx-xxxx">
+    </div>
+    <div class="field">
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan" name="pesan" required rows="5" placeholder="Tulis pesanmu di sini"></textarea>
+    </div>
+    <button class="form-action" type="submit">Kirim pesan</button>
+    <p class="contact-result" id="contact-result" role="status" aria-live="polite"></p>
+  </form>
+</section>
   </main>
 
   <footer>
@@ -70,7 +110,7 @@
         <div class="site-map">
           <b>Peta situs</b>
           <nav aria-label="Peta situs">
-            <a href="kisah.html">Asal-usul</a><a href="motif.html">Motif</a><a href="proses.html">Proses</a><a href="koleksi.html">Koleksi</a><a href="jelajah.html">Artikel &amp; multimedia</a><a href="proyek.html">Portal proyek</a>
+            <a href="kisah.html">Asal-usul</a><a href="motif.html">Motif</a><a href="proses.html">Proses</a><a href="koleksi.html">Koleksi</a><a href="jelajah.html">Artikel &amp; multimedia</a><a href="proyek.html">Portal proyek</a><a href="mapping.html">Mapping</a><a href="index.html#hubungi">Hubungi</a>
           </nav>
         </div>
       </div>

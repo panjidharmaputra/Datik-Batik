@@ -241,3 +241,83 @@
 .hub-card:hover { background: var(--bg); }
 @media (max-width: 920px) { .hub-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .hub-grid { grid-template-columns: 1fr; } }
+
+/* Media: audio + video */
+.media { padding: clamp(4rem, 8vw, 7rem) clamp(1.3rem, 8vw, 9rem); background: var(--bg); }
+.media-copy { max-width: 720px; }
+.media h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: .6rem 0 1rem; }
+.media p { color: var(--muted); }
+.media audio { width: 100%; margin: 1.2rem 0 .6rem; }
+.media-note { font-size: .8rem; }
+.video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 1.2rem 0 .6rem; border: 1px solid var(--line); }
+.video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+/* Tombol kembali ke atas */
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; padding: .6rem .9rem; border: 1px solid var(--line); background: var(--paper); color: var(--deep-ink); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; display: none; }
+.to-top.show { display: block; }
+
+/* ---------- Mapping (peta situs visual) ---------- */
+.mapping { padding: clamp(4rem, 8vw, 7rem) clamp(1.3rem, 5vw, 5rem); }
+.tree { max-width: 1180px; margin: 0 auto; }
+.tree-root { text-align: center; }
+.tree-root a {
+  display: inline-block; background: var(--deep); color: var(--deep-ink);
+  font-family: "Newsreader", serif; font-size: 1.5rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  padding: .9rem 2.4rem; border-radius: 10px;
+}
+.tree-root a:hover, .tree-root a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.trunk { width: 2px; height: 30px; background: var(--line); margin: 0 auto; }
+.branches {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px;
+  position: relative; padding-top: 30px;
+}
+.branches::before {
+  content: ""; position: absolute; top: 0;
+  left: calc(100% / 16); right: calc(100% / 16);
+  border-top: 2px solid var(--line);
+}
+.branch { position: relative; }
+.branch::before {
+  content: ""; position: absolute; top: -30px; left: 50%;
+  height: 30px; border-left: 2px solid var(--line);
+}
+.node, .kid {
+  display: block; text-align: center; text-decoration: none;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+  padding: .8rem .5rem; color: var(--ink);
+}
+.node { font-weight: 600; }
+.node:hover, .node:focus-visible, .kid:hover, .kid:focus-visible {
+  border-color: var(--deep); text-decoration: underline; text-underline-offset: 3px;
+}
+.node.current { border-style: dashed; border-color: var(--deep); }
+.you-are-here { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); margin-top: .15rem; }
+.kids { position: relative; padding-top: 20px; display: grid; gap: 12px; }
+.kids::before {
+  content: ""; position: absolute; top: 0; bottom: 20px; left: 50%;
+  border-left: 2px solid var(--line);
+}
+.kid { font-size: .85rem; padding: .65rem .5rem; }
+@media (max-width: 900px) {
+  .branches { grid-template-columns: repeat(2, 1fr); gap: 16px; padding-top: 0; }
+  .branches::before, .branch::before, .kids::before { display: none; }
+  .trunk { display: none; }
+  .kids { padding-top: 12px; }
+}
+@media (max-width: 520px) {
+  .branches { grid-template-columns: 1fr; }
+}
+
+/* ---------- Formulir kontak (Hubungi) ---------- */
+.contact { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 6vw, 6rem); padding: clamp(5rem, 9vw, 8rem) clamp(1.3rem, 8vw, 9rem); background: var(--paper); border-top: 1px solid var(--line); }
+.contact-copy h2 { font-size: clamp(2.8rem, 5vw, 5rem); letter-spacing: -.04em; margin-bottom: 1.5rem; }
+.contact-copy p { color: var(--muted); max-width: 34rem; }
+.contact-note { font-size: .83rem; }
+.contact-form { background: var(--bg); border: 1px solid var(--line); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.contact-form .field input, .contact-form .field textarea { width: 100%; min-height: 48px; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+.contact-form .field textarea { min-height: 120px; resize: vertical; }
+.botcheck { display: none; }
+.contact-result { margin: 1.2rem 0 0; font-size: .9rem; }
+.contact-result.ok { color: var(--deep); font-weight: 600; }
+.contact-result.err { color: var(--red); font-weight: 600; }
+@media (max-width: 920px) { .contact { grid-template-columns: 1fr; } }
