@@ -28,52 +28,42 @@
         else { toTop.classList.remove('show'); }
       }, { passive: true });
 
-      // Formulir kontak (Web3Forms) — jalan di halaman beranda
+      // Formulir kontak (WhatsApp) — jalan di halaman beranda
       var contactForm = document.getElementById('contact-form');
       if (contactForm) {
         var contactResult = document.getElementById('contact-result');
+        var nomorWA = '6282112703322';
         contactForm.addEventListener('submit', function (event) {
           event.preventDefault();
-          var button = contactForm.querySelector('button[type="submit"]');
-          button.disabled = true;
-          button.textContent = 'Mengirim...';
-          contactResult.textContent = '';
+          var nama = document.getElementById('nama').value.trim();
+          var kontak = document.getElementById('kontak').value.trim();
+          var pesan = document.getElementById('pesan').value.trim();
           contactResult.className = 'contact-result';
-          fetch(contactForm.action, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: new FormData(contactForm)
-          }).then(function (response) {
-            var type = response.headers.get('content-type') || '';
-            if (type.indexOf('application/json') === -1) {
-              // Web3Forms membalas halaman error HTML kalau access key belum valid
-              var badKey = new Error('bad-key');
-              badKey.isBadKey = true;
-              throw badKey;
-            }
-            return response.json();
-          }).then(function (data) {
-            if (data.success) {
-              contactResult.textContent = 'Pesanmu terkirim. Terima kasih, kami balas secepatnya.';
-              contactResult.classList.add('ok');
-              contactForm.reset();
-            } else {
-              contactResult.textContent = 'Pesan belum terkirim: ' + (data.message || 'coba lagi sebentar lagi.');
-              contactResult.classList.add('err');
-            }
-            button.disabled = false;
-            button.textContent = 'Kirim pesan';
-          }).catch(function (err) {
-            if (err && err.isBadKey) {
-              contactResult.textContent = 'Pesan belum terkirim: access key Web3Forms belum valid. Cek lagi key-nya di dashboard.';
-              contactResult.classList.add('err');
-              button.disabled = false;
-              button.textContent = 'Kirim pesan';
-              return;
-            }
-            // Jaringan gagal: kirim cara biasa supaya tetap sampai
-            contactForm.submit();
-          });
+          if (nama === '') {
+            contactResult.textContent = 'Nama harus diisi dulu ya.';
+            contactResult.classList.add('err');
+            return;
+          }
+          if (kontak === '') {
+            contactResult.textContent = 'Email atau nomor WA harus diisi dulu ya.';
+            contactResult.classList.add('err');
+            return;
+          }
+          if (pesan === '') {
+            contactResult.textContent = 'Pesan tidak boleh kosong ya.';
+            contactResult.classList.add('err');
+            return;
+          }
+          var isiPesan =
+            '*Pesan Datik Batik*\n\n' +
+            'Nama: ' + nama + '\n' +
+            'Kontak: ' + kontak + '\n\n' +
+            'Pesan:\n' + pesan;
+          var url = 'https://wa.me/' + nomorWA + '?text=' + encodeURIComponent(isiPesan);
+          contactResult.textContent = 'Terima kasih, ' + nama + '! WhatsApp terbuka, tekan kirim di sana ya.';
+          contactResult.classList.add('ok');
+          window.open(url, '_blank');
+          contactForm.reset();
         });
       }
       var form = document.getElementById('motif-form');
